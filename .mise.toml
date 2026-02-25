@@ -1,0 +1,30 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[tasks.setup]
+description = "Install tools and sync uv environment"
+run = """
+mise install
+uv sync
+"""
+
+[tasks.generate]
+description = "Generate benchmark data (CSV/Parquet/ORC)"
+run = "uv run python scripts/generate_data.py --rows ${ROWS:-1000000}"
+
+[tasks.bench]
+description = "Run benchmark with table output"
+run = "uv run python scripts/benchmark.py --warmup ${WARMUP:-1} --repeat ${REPEAT:-5}"
+
+[tasks.bench-csv]
+description = "Run benchmark and save CSV result under result/<timestamp>.csv"
+run = "uv run python scripts/benchmark.py --warmup ${WARMUP:-1} --repeat ${REPEAT:-5} --output-format csv"
+
+[tasks.bench-md]
+description = "Run benchmark and save Markdown result under result/<timestamp>.md"
+run = "uv run python scripts/benchmark.py --warmup ${WARMUP:-1} --repeat ${REPEAT:-5} --output-format markdown"
+
+[tasks.run]
+description = "Generate data and run benchmark table output"
+depends = ["generate", "bench"]

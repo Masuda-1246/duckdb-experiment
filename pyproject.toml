@@ -1,0 +1,10 @@
+[project]
+name = "duckdb-format-benchmark"
+version = "0.1.0"
+description = "Benchmark CSV vs Parquet vs ORC performance with DuckDB"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "duckdb>=1.2.0",
+  "pyarrow>=23.0.1",
+]
